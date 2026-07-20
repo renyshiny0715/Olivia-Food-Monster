@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://renyshiny0715.github.io/Olivia-Food-Monster/sitemap.xml

@@ -1,0 +1,9 @@
+{
+  "name": "olivia-ren-mo-hungry-monster",
+  "private": true,
+  "description": "Olivia Ren — Mo the Hungry Monster kids maze game",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "dev": "npx --yes serve ."
+  }
+}
