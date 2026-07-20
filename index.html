@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7EC8F0">
   <title>Olivia Ren — Mo the Hungry Monster | Kids Maze Snack Game</title>
   <meta name="description" content="Olivia Ren presents Mo the Hungry Monster — a friendly maze snack-hunt game for kids. Guide Mo through hedge mazes, munch every snack, and sneak past sleepy guard monsters.">
   <meta name="keywords" content="Olivia Ren, Olivia Ren game, Mo the Hungry Monster, kids maze game, children's snack hunt, Olivia Ren Mo">
@@ -115,11 +116,14 @@
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100dvh;
       color: var(--ink);
       font-family: "Nunito", system-ui, sans-serif;
       font-weight: 600;
       background: var(--sky);
       overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     /* —— Hero: one full-bleed composition —— */
@@ -388,9 +392,52 @@
     }
 
     @media (max-width: 640px) {
-      .hero-copy { max-width: 100%; padding-right: 38%; }
-      .mo-stage { right: -2%; bottom: 6%; width: min(46vw, 200px); }
+      .hero {
+        min-height: 100svh;
+        align-items: stretch;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .hero-copy {
+        max-width: 100%;
+        padding: 1.25rem 1.15rem max(1.5rem, env(safe-area-inset-bottom));
+        padding-right: 1.15rem;
+        order: 2;
+      }
+      .brand { font-size: clamp(2.4rem, 14vw, 3.4rem); }
+      .tagline { max-width: 100%; font-size: 1.05rem; margin-bottom: 1.1rem; }
+      .cta {
+        width: 100%;
+        justify-content: center;
+        min-height: 52px;
+        font-size: 1.15rem;
+        padding: 0.85rem 1.2rem;
+      }
+      .mo-stage {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: min(52vw, 210px);
+        margin: 0 auto 0.5rem;
+        order: 1;
+        align-self: center;
+        z-index: 2;
+      }
+      .hills { height: 28%; }
+      .s1 { left: 6%; bottom: 52%; }
+      .s2 { left: auto; right: 8%; bottom: 48%; }
       .s3 { display: none; }
+      .sun { top: 5%; right: 6%; width: 64px; height: 64px; }
+      .how { padding: 2rem 1.1rem 2.5rem; }
+      .how > p { font-size: 1rem; }
+      .site-footer { padding-bottom: max(1.35rem, env(safe-area-inset-bottom)); }
+    }
+
+    @media (max-width: 640px) and (orientation: landscape) {
+      .hero { min-height: auto; }
+      .mo-stage { width: 120px; margin: 0.5rem auto; }
+      .brand { font-size: 2rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -474,11 +521,11 @@
   <main>
     <section class="how" aria-labelledby="how-title">
       <h2 id="how-title">How Olivia Ren’s maze works</h2>
-      <p>Three sunny levels. One hungry monster. Plenty of snacks to find.</p>
+      <p>Seven sunny mazes. One hungry monster. Plenty of snacks to find.</p>
       <ol class="steps">
         <li>
           <strong><span class="num">1</span> Move Mo</strong>
-          <p>Arrow keys, WASD, or tap a spot — Mo finds the path through the hedges.</p>
+          <p>Arrow keys, on-screen arrows, or tap a spot — Mo finds the path through the hedges.</p>
         </li>
         <li>
           <strong><span class="num">2</span> Munch snacks</strong>

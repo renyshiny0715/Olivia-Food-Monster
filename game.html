@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#A8E4FF">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Play Mo the Hungry Monster — Olivia Ren</title>
 <meta name="description" content="Play Mo the Hungry Monster by Olivia Ren. A kids maze snack-hunt — munch snacks, dodge sleepy guards, fill Mo's tummy.">
 <meta name="author" content="Olivia Ren">
@@ -18,6 +20,10 @@
   :root{
     --sky:#A8E4FF; --meadow:#77C95C; --berry:#9B5DE5; --berry-dark:#7A3FC4;
     --sun:#FFD644; --cherry:#FF5D73; --ink:#33284B; --card:#FFF9EC;
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-l: env(safe-area-inset-left, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
   }
   html,body{height:100%;}
   body{
@@ -26,22 +32,30 @@
     font-family:"Comic Sans MS","Chalkboard SE","Segoe Print",system-ui,sans-serif;
     color:var(--ink);
     display:flex; align-items:center; justify-content:center;
-    min-height:100vh; padding:12px; box-sizing:border-box;
+    min-height:100dvh; min-height:100vh;
+    padding:max(8px, var(--safe-t)) max(8px, var(--safe-r)) max(8px, var(--safe-b)) max(8px, var(--safe-l));
+    box-sizing:border-box;
     -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+    overscroll-behavior:none;
   }
-  #stage{width:min(960px,100%);}
+  #stage{
+    width:min(960px,100%);
+    max-height:calc(100dvh - 16px - var(--safe-t) - var(--safe-b));
+    display:flex; flex-direction:column; min-height:0;
+  }
   #hud{
-    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
-    background:var(--card); border:4px solid var(--ink); border-radius:22px;
-    padding:10px 16px; margin-bottom:10px;
-    box-shadow:0 6px 0 rgba(51,40,75,.25);
+    display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap;
+    background:var(--card); border:4px solid var(--ink); border-radius:18px;
+    padding:8px 12px; margin-bottom:8px; flex-shrink:0;
+    box-shadow:0 5px 0 rgba(51,40,75,.25);
   }
-  #levelName{font-size:1.15rem; font-weight:bold;}
-  #foodCount{font-size:1.15rem; font-weight:bold; font-variant-numeric:tabular-nums;}
-  #tummyWrap{flex:1 1 160px; min-width:140px; display:flex; align-items:center; gap:8px;}
-  #tummyWrap span{font-size:1.3rem;}
+  #levelName{font-size:1.05rem; font-weight:bold; flex:1 1 auto; min-width:0;}
+  #foodCount{font-size:1.05rem; font-weight:bold; font-variant-numeric:tabular-nums;}
+  #tummyWrap{flex:1 1 120px; min-width:100px; display:flex; align-items:center; gap:6px;}
+  #tummyWrap span{font-size:1.2rem;}
   #tummyBar{
-    flex:1; height:24px; border:3px solid var(--ink); border-radius:14px;
+    flex:1; height:20px; border:3px solid var(--ink); border-radius:14px;
     background:#fff; overflow:hidden;
   }
   #tummyFill{
@@ -54,43 +68,107 @@
     border:4px solid var(--ink); border-radius:18px; background:var(--sun);
     font-size:1.1rem; font-weight:bold; padding:8px 18px;
     box-shadow:0 5px 0 rgba(51,40,75,.35);
+    min-height:44px;
   }
   button:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(51,40,75,.35);}
   button:focus-visible{outline:4px solid var(--cherry); outline-offset:2px;}
-  #muteBtn{padding:6px 12px; font-size:1.2rem; background:#fff;}
+  #muteBtn{padding:6px 12px; font-size:1.2rem; background:#fff; min-width:44px;}
   #homeLink{
     font-family:inherit; color:var(--ink); text-decoration:none; cursor:pointer;
     border:4px solid var(--ink); border-radius:18px; background:#fff;
-    font-size:1rem; font-weight:bold; padding:8px 14px;
+    font-size:0.95rem; font-weight:bold; padding:8px 12px;
     box-shadow:0 5px 0 rgba(51,40,75,.35);
+    min-height:44px; display:inline-flex; align-items:center;
   }
   #homeLink:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(51,40,75,.35);}
   #homeLink:focus-visible{outline:4px solid var(--cherry); outline-offset:2px;}
-  #frame{position:relative;}
+  #frame{position:relative; flex:1 1 auto; min-height:0; display:flex; align-items:center;}
   canvas{
     display:block; width:100%; height:auto;
-    border:5px solid var(--ink); border-radius:26px;
+    max-height:min(560px, calc(100dvh - 200px - var(--safe-t) - var(--safe-b)));
+    border:5px solid var(--ink); border-radius:22px;
     background:var(--meadow); touch-action:none;
-    box-shadow:0 10px 0 rgba(51,40,75,.25);
+    box-shadow:0 8px 0 rgba(51,40,75,.25);
+    margin:0 auto;
   }
   .overlay{
     position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    background:rgba(51,40,75,.35); border-radius:26px;
+    background:rgba(51,40,75,.4); border-radius:22px;
+    padding:10px; overflow:auto; -webkit-overflow-scrolling:touch;
   }
   .overlay[hidden]{display:none;}
   .card{
-    background:var(--card); border:5px solid var(--ink); border-radius:28px;
-    padding:26px 34px; text-align:center; max-width:82%;
-    box-shadow:0 10px 0 rgba(51,40,75,.4);
+    background:var(--card); border:5px solid var(--ink); border-radius:24px;
+    padding:18px 20px; text-align:center; max-width:min(420px, 94%);
+    max-height:100%; overflow:auto;
+    box-shadow:0 8px 0 rgba(51,40,75,.4);
     animation:pop .35s ease;
   }
   @keyframes pop{from{transform:scale(.7); opacity:0;} to{transform:scale(1); opacity:1;}}
-  .card h1{margin:0 0 6px; font-size:clamp(1.6rem,5vw,2.6rem); color:var(--berry-dark); text-wrap:balance;}
-  .card p{margin:8px 0 16px; font-size:clamp(1rem,3vw,1.25rem); line-height:1.5;}
-  .card .stars{font-size:2rem; letter-spacing:.2em; margin-bottom:6px;}
-  .big{font-size:1.35rem; padding:12px 30px; background:var(--cherry); color:#fff;
-       text-shadow:0 2px 0 rgba(0,0,0,.2);}
-  #hint{margin-top:8px; text-align:center; font-size:1rem; opacity:.85;}
+  .card h1{margin:0 0 6px; font-size:clamp(1.35rem,5vw,2.4rem); color:var(--berry-dark); text-wrap:balance;}
+  .card p{margin:8px 0 14px; font-size:clamp(0.92rem,2.8vw,1.15rem); line-height:1.45;}
+  .card .stars{font-size:1.6rem; letter-spacing:.15em; margin-bottom:4px;}
+  .big{font-size:1.2rem; padding:12px 26px; background:var(--cherry); color:#fff;
+       text-shadow:0 2px 0 rgba(0,0,0,.2); width:100%; max-width:280px;}
+  #hint{margin-top:6px; text-align:center; font-size:0.9rem; opacity:.85; flex-shrink:0; line-height:1.35;}
+
+  /* On-screen D-pad for phones / touch */
+  #pad{
+    display:none;
+    position:fixed;
+    right:max(12px, var(--safe-r));
+    bottom:max(16px, var(--safe-b));
+    z-index:20;
+    width:148px; height:148px;
+    user-select:none;
+    touch-action:none;
+  }
+  #pad button{
+    position:absolute; width:48px; height:48px; padding:0; margin:0;
+    border-radius:14px; font-size:1.15rem; line-height:1;
+    background:rgba(255,249,236,.92); min-height:48px;
+    box-shadow:0 4px 0 rgba(51,40,75,.3);
+  }
+  #pad .up{ top:0; left:50%; transform:translateX(-50%); }
+  #pad .down{ bottom:0; left:50%; transform:translateX(-50%); }
+  #pad .left{ left:0; top:50%; transform:translateY(-50%); }
+  #pad .right{ right:0; top:50%; transform:translateY(-50%); }
+  #pad button:active, #pad button.held{
+    transform:translateX(-50%) translateY(3px);
+    box-shadow:0 1px 0 rgba(51,40,75,.3);
+  }
+  #pad .left:active, #pad .left.held{ transform:translateY(-50%) translateY(3px); }
+  #pad .right:active, #pad .right.held{ transform:translateY(-50%) translateY(3px); }
+  #pad .down:active, #pad .down.held{ transform:translateX(-50%) translateY(3px); }
+
+  @media (max-width:720px),(pointer:coarse){
+    #pad{ display:block; }
+    #hint{ font-size:0.8rem; padding:0 4px; }
+    body{ align-items:flex-start; padding-top:max(6px, var(--safe-t)); }
+    #stage{ max-height:none; width:100%; }
+    canvas{
+      max-height:calc(100dvh - 168px - var(--safe-t) - var(--safe-b));
+      border-radius:16px; border-width:4px;
+    }
+    #hud{
+      gap:6px 8px; padding:6px 8px; border-radius:14px; border-width:3px;
+    }
+    #levelName{ font-size:0.88rem; width:100%; order:-1; }
+    #foodCount, #lives{ font-size:0.95rem; }
+    #tummyWrap{ flex:1 1 90px; min-width:80px; }
+    #tummyBar{ height:16px; }
+    #homeLink, #muteBtn{ min-height:40px; padding:6px 10px; font-size:0.9rem; border-width:3px; }
+    .card{ padding:14px 14px; border-radius:18px; border-width:4px; }
+    .card br.desktop-only{ display:none; }
+    .big{ min-height:48px; font-size:1.15rem; }
+  }
+  @media (max-width:720px) and (orientation:landscape){
+    #pad{ width:120px; height:120px; right:max(8px, var(--safe-r)); bottom:max(8px, var(--safe-b)); }
+    #pad button{ width:40px; height:40px; min-height:40px; font-size:1rem; }
+    canvas{ max-height:calc(100dvh - 88px - var(--safe-t) - var(--safe-b)); }
+    #hint{ display:none; }
+    #hud{ margin-bottom:4px; }
+  }
   @media (prefers-reduced-motion:reduce){
     .card{animation:none;}
     #tummyFill{transition:none;}
@@ -115,11 +193,10 @@
     <div class="overlay" id="titleOverlay">
       <div class="card">
         <h1>Mo the Hungry Monster</h1>
-        <p>Mo's tummy is rumbling — the snacks are hidden in a <b>twisty maze</b>,<br>
-           and <b>grumpy guard monsters</b> are watching some of them! 😴<br>
-           Walk with the <b>arrow keys</b>, or <b>tap anywhere</b> — Mo finds the way through the maze!<br>
-           When a guard wakes up it <b>chases you for 5 seconds</b> — RUN! 🏃 Then it gets sleepy again.<br>
-           You have <b>3 lives</b> ❤️❤️❤️ — and hidden <b>hearts</b> in the maze give you extra ones!</p>
+        <p>Snacks hide in a <b>twisty maze</b> — and <b>grumpy guards</b> nap beside some of them!<br>
+           <b>Tap</b> a spot or use the <b>arrows</b> — Mo finds the path.<br class="desktop-only">
+           When a guard wakes, it <b>chases for 5 seconds</b> — run!<br>
+           <b>3 lives</b> · hidden <b>hearts</b> give extras · <b>7 levels</b>!</p>
         <button class="big" id="playBtn">▶ Let's eat!</button>
       </div>
     </div>
@@ -146,12 +223,19 @@
       <div class="card">
         <div class="stars">🏆⭐🏆</div>
         <h1>You did it!</h1>
-        <p>Mo is happy and full, all thanks to YOU.<br>Best food-finder ever! 💜</p>
+        <p>Mo is happy and full, all thanks to YOU.<br>Seven mazes conquered — best food-finder ever!</p>
         <button class="big" id="againBtn">Play again 🔁</button>
       </div>
     </div>
   </div>
-  <div id="hint">Tap anywhere — Mo walks the maze himself! · Zzz = safe · awake guards chase for 5 seconds — run! · ❤️ hearts = extra life</div>
+  <div id="hint">Tap the maze or use the arrows · Zzz = safe · awake guards chase 5s · ❤️ = extra life</div>
+</div>
+
+<div id="pad" aria-label="Move Mo with on-screen arrows">
+  <button type="button" class="up" data-key="arrowup" aria-label="Up">▲</button>
+  <button type="button" class="left" data-key="arrowleft" aria-label="Left">◀</button>
+  <button type="button" class="right" data-key="arrowright" aria-label="Right">▶</button>
+  <button type="button" class="down" data-key="arrowdown" aria-label="Down">▼</button>
 </div>
 
 <script>
@@ -171,11 +255,28 @@ const hudLevel = $("levelName"), hudFood = $("foodCount"), hudFill = $("tummyFil
 /* ---------- levels ---------- */
 const LEVELS = [
   { name:"Level 1 · Garden Maze", bg:"garden", goal:6,  crow:false, guards:1, loops:0.30, hearts:1,
-    doneText:"Mo tiptoed through the maze like a pro! Sniff sniff… another maze ahead!" },
-  { name:"Level 2 · Woodsy Maze", bg:"forest", goal:8,  crow:false, guards:2, loops:0.18, hearts:1,
-    doneText:"Two grumpy guards and they never caught you! One more maze…" },
-  { name:"Level 3 · Starry Maze", bg:"night", goal:10, crow:true, guards:2, loops:0.15, hearts:2,
+    doneText:"Mo tiptoed through the garden like a pro! Sniff sniff… another maze ahead!" },
+  { name:"Level 2 · Woodsy Maze", bg:"forest", goal:8,  crow:false, guards:2, loops:0.20, hearts:1,
+    doneText:"Two grumpy guards and they never caught you! Berry patch next…" },
+  { name:"Level 3 · Berry Patch", bg:"berry", goal:8,  crow:false, guards:2, loops:0.18, hearts:1,
+    doneText:"Purple hedges, purple Mo — berry brave! Time for the beach!" },
+  { name:"Level 4 · Sunny Beach", bg:"beach", goal:9,  crow:false, guards:2, loops:0.16, hearts:1,
+    doneText:"Sandy toes and full tummies! Autumn leaves are calling…" },
+  { name:"Level 5 · Autumn Orchard", bg:"autumn", goal:10, crow:false, guards:2, loops:0.14, hearts:2,
+    doneText:"Crunchy leaves and crunchy snacks! The stars are coming out…" },
+  { name:"Level 6 · Starry Maze", bg:"night", goal:10, crow:true,  guards:2, loops:0.14, hearts:2,
+    doneText:"That cheeky crow couldn't stop you! One last candy carnival…" },
+  { name:"Level 7 · Candy Carnival", bg:"candy", goal:12, crow:true,  guards:3, loops:0.12, hearts:2,
     doneText:"" },
+];
+const LEVEL_TITLES = [
+  "Yummy! Tummy full!",
+  "Super snack hunter!",
+  "Berry brave!",
+  "Beach boss!",
+  "Autumn ace!",
+  "Starry champion!",
+  "Carnival king!",
 ];
 const FOOD_TYPES = ["apple","banana","cookie","melon","donut","cheese"];
 const YUCK_TYPES = ["sock","soap"];
@@ -382,7 +483,7 @@ function startLevel(i){
 
   // deterministic per-level decorations
   deco = [];
-  const n = L.bg==="night" ? 26 : 18;
+  const n = (L.bg==="night" || L.bg==="candy") ? 26 : 18;
   for (let k=0; k<n; k++) deco.push({ x:rnd(20,W-20), y:rnd(20,H-20), r:rnd(2,7), s:rnd(0,6.28) });
 
   hudLevel.textContent = L.name;
@@ -412,6 +513,27 @@ cvs.addEventListener("pointerdown", e=>{
 cvs.addEventListener("pointermove", e=>{ if(pointerHeld && state==="play") setPath(canvasPoint(e)); });
 cvs.addEventListener("pointerup",   ()=>{ pointerHeld=false; /* keep path so a single tap still walks there */ });
 
+/* ---------- on-screen D-pad (phones) ---------- */
+const pad = $("pad");
+function bindPadKey(btn){
+  const key = btn.dataset.key;
+  const press = e=>{
+    e.preventDefault(); e.stopPropagation();
+    keys[key]=true; btn.classList.add("held");
+    if (state==="play"){ target=null; path=[]; }
+    try{ btn.setPointerCapture(e.pointerId); }catch(err){}
+  };
+  const release = e=>{
+    e.preventDefault();
+    keys[key]=false; btn.classList.remove("held");
+  };
+  btn.addEventListener("pointerdown", press);
+  btn.addEventListener("pointerup", release);
+  btn.addEventListener("pointercancel", release);
+  btn.addEventListener("lostpointercapture", ()=>{ keys[key]=false; btn.classList.remove("held"); });
+}
+pad.querySelectorAll("button").forEach(bindPadKey);
+
 /* ---------- update ---------- */
 function update(dt){
   if (state!=="play") { particles.forEach(p=>stepParticle(p,dt)); particles=particles.filter(p=>p.life>0); return; }
@@ -430,7 +552,7 @@ function update(dt){
     if (d < (path.length>1?24:10)){ path.shift(); if(!path.length) target=null; }
     else { ax=dx/d; ay=dy/d; }
   }
-  const ACC=0.9, MAX=4.2, FR=0.86;
+  const ACC=0.9, MAX= matchMedia("(pointer:coarse)").matches ? 4.8 : 4.2, FR=0.86;
   mo.vx=(mo.vx+ax*ACC)*FR; mo.vy=(mo.vy+ay*ACC)*FR;
   const sp=Math.hypot(mo.vx,mo.vy);
   if (sp>MAX){ mo.vx*=MAX/sp; mo.vy*=MAX/sp; }
@@ -577,7 +699,7 @@ function winLevel(){
   state="won"; sFanfare(); confetti();
   setTimeout(()=>{
     if (levelIdx<LEVELS.length-1){
-      $("levelDoneTitle").textContent = ["Yummy! Tummy full!","Super snack hunter!"][levelIdx] || "Yummy!";
+      $("levelDoneTitle").textContent = LEVEL_TITLES[levelIdx] || "Yummy!";
       $("levelDoneText").textContent = LEVELS[levelIdx].doneText;
       $("levelOverlay").hidden=false;
     } else {
@@ -631,15 +753,12 @@ function drawBackground(t){
     g.addColorStop(0,"#3B2E6E"); g.addColorStop(1,"#B06AA0");
     ctx.fillStyle=g; ctx.fillRect(0,0,W,GRASS_TOP+60);
     ctx.fillStyle="#2E7D4F"; ctx.fillRect(0,GRASS_TOP,W,H-GRASS_TOP);
-    // stars
     ctx.fillStyle="#FFF3B0";
     deco.forEach((d,i)=>{ if(d.y<GRASS_TOP-10){ const tw=0.5+0.5*Math.sin(t/500+d.s);
       ctx.globalAlpha=tw; ctx.beginPath(); ctx.arc(d.x,d.y*0.8,d.r*0.5,0,7); ctx.fill(); }});
     ctx.globalAlpha=1;
-    // moon
     ctx.fillStyle="#FFF6D6"; ctx.beginPath(); ctx.arc(W-110,70,38,0,7); ctx.fill();
     ctx.fillStyle="#4A3A80"; ctx.beginPath(); ctx.arc(W-96,62,32,0,7); ctx.fill();
-    // picnic blanket
     ctx.save(); ctx.translate(W/2,H*0.72); ctx.scale(1,0.55); ctx.rotate(0.06);
     for(let r=0;r<4;r++)for(let c=0;c<6;c++){
       ctx.fillStyle=(r+c)%2? "#E85D75":"#FBE8E8";
@@ -651,7 +770,6 @@ function drawBackground(t){
     g.addColorStop(0,"#9BDDF5"); g.addColorStop(1,"#CBEFC4");
     ctx.fillStyle=g; ctx.fillRect(0,0,W,GRASS_TOP+60);
     ctx.fillStyle="#5DA84A"; ctx.fillRect(0,GRASS_TOP,W,H-GRASS_TOP);
-    // background trees
     for(let i=0;i<7;i++){
       const x=40+i*145, s=(i%2?1:1.25);
       ctx.fillStyle="#8A5A33"; ctx.fillRect(x-8*s,GRASS_TOP-58*s,16*s,60*s);
@@ -661,25 +779,84 @@ function drawBackground(t){
     ctx.fillStyle="#4C9B41";
     deco.forEach(d=>{ if(d.y>GRASS_TOP+30){ ctx.beginPath();
       ctx.ellipse(d.x,d.y,d.r*2.2,d.r,0,0,7); ctx.fill(); }});
+  } else if (bg==="berry"){
+    const g=ctx.createLinearGradient(0,0,0,GRASS_TOP+60);
+    g.addColorStop(0,"#C9B6FF"); g.addColorStop(1,"#F3E8FF");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,GRASS_TOP+60);
+    ctx.fillStyle="#6BAA52"; ctx.fillRect(0,GRASS_TOP,W,H-GRASS_TOP);
+    ctx.fillStyle="#FFD644"; ctx.beginPath(); ctx.arc(W-100,72,30,0,7); ctx.fill();
+    deco.forEach((d,i)=>{ if(d.y>GRASS_TOP+20){
+      ctx.fillStyle=["#9B5DE5","#C77DFF","#7B2CBF"][i%3];
+      ctx.beginPath(); ctx.arc(d.x,d.y,d.r*1.4,0,7); ctx.fill();
+      ctx.fillStyle="#3D8B35"; ctx.fillRect(d.x-1.5,d.y+d.r*1.2,3,8);
+    }});
+  } else if (bg==="beach"){
+    const g=ctx.createLinearGradient(0,0,0,GRASS_TOP+60);
+    g.addColorStop(0,"#7EC8F0"); g.addColorStop(1,"#FFE8A3");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,GRASS_TOP+60);
+    ctx.fillStyle="#45B0E0"; ctx.fillRect(0,GRASS_TOP,W,36);
+    ctx.fillStyle="#F2D38A"; ctx.fillRect(0,GRASS_TOP+30,W,H-GRASS_TOP-30);
+    ctx.fillStyle="#FFD644"; ctx.beginPath(); ctx.arc(100,70,34,0,7); ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.85)";
+    [[280,80],[700,60]].forEach(([x,y],i)=>{
+      const dx=Math.sin(t/3500+i)*8;
+      ctx.beginPath(); ctx.arc(x+dx,y,22,0,7); ctx.arc(x+dx+28,y-6,16,0,7);
+      ctx.arc(x+dx+48,y+2,18,0,7); ctx.fill();
+    });
+    deco.forEach((d,i)=>{ if(d.y>GRASS_TOP+50){
+      ctx.fillStyle=i%2?"#FF8FA3":"#fff";
+      ctx.beginPath(); ctx.arc(d.x,d.y,d.r*1.2,0,7); ctx.fill();
+    }});
+  } else if (bg==="autumn"){
+    const g=ctx.createLinearGradient(0,0,0,GRASS_TOP+60);
+    g.addColorStop(0,"#F7C59F"); g.addColorStop(1,"#FFE0B2");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,GRASS_TOP+60);
+    ctx.fillStyle="#C4A35A"; ctx.fillRect(0,GRASS_TOP,W,H-GRASS_TOP);
+    for(let i=0;i<6;i++){
+      const x=60+i*160;
+      ctx.fillStyle="#6B3F1F"; ctx.fillRect(x-7,GRASS_TOP-50,14,54);
+      ctx.fillStyle=["#E85D04","#F48C06","#DC2F02"][i%3];
+      ctx.beginPath(); ctx.arc(x,GRASS_TOP-62,38,0,7); ctx.fill();
+    }
+    deco.forEach((d,i)=>{ if(d.y>GRASS_TOP+20){
+      ctx.fillStyle=["#E85D04","#F4A261","#E9C46A"][i%3];
+      ctx.beginPath(); ctx.ellipse(d.x,d.y,d.r*2,d.r,d.s,0,7); ctx.fill();
+    }});
+  } else if (bg==="candy"){
+    const g=ctx.createLinearGradient(0,0,0,GRASS_TOP+60);
+    g.addColorStop(0,"#FFB4D9"); g.addColorStop(1,"#FFE5F1");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,GRASS_TOP+60);
+    ctx.fillStyle="#B8E0A8"; ctx.fillRect(0,GRASS_TOP,W,H-GRASS_TOP);
+    // candy cane poles
+    for(let i=0;i<5;i++){
+      const x=80+i*200;
+      ctx.strokeStyle="#fff"; ctx.lineWidth=10;
+      ctx.beginPath(); ctx.moveTo(x,GRASS_TOP); ctx.lineTo(x,GRASS_TOP-70); ctx.stroke();
+      ctx.strokeStyle="#FF5D73"; ctx.lineWidth=10; ctx.setLineDash([12,12]);
+      ctx.beginPath(); ctx.moveTo(x,GRASS_TOP); ctx.lineTo(x,GRASS_TOP-70); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle="#FFD644"; ctx.beginPath(); ctx.arc(x,GRASS_TOP-78,12,0,7); ctx.fill();
+    }
+    deco.forEach((d,i)=>{ if(d.y>GRASS_TOP+25){
+      ctx.fillStyle=["#FF5D73","#FFD644","#4FC3F7","#9B5DE5"][i%4];
+      ctx.beginPath(); ctx.arc(d.x,d.y,d.r*1.3,0,7); ctx.fill();
+    }});
   } else { // garden
     const g=ctx.createLinearGradient(0,0,0,GRASS_TOP+60);
     g.addColorStop(0,"#8FD9FF"); g.addColorStop(1,"#D6F3FF");
     ctx.fillStyle=g; ctx.fillRect(0,0,W,GRASS_TOP+60);
     ctx.fillStyle="#77C95C"; ctx.fillRect(0,GRASS_TOP,W,H-GRASS_TOP);
-    // sun
     ctx.fillStyle="#FFD644"; ctx.beginPath(); ctx.arc(90,80,36,0,7); ctx.fill();
     ctx.strokeStyle="#FFD644"; ctx.lineWidth=6;
     for(let i=0;i<8;i++){ const a=i/8*6.28+t/3000;
       ctx.beginPath(); ctx.moveTo(90+Math.cos(a)*46,80+Math.sin(a)*46);
       ctx.lineTo(90+Math.cos(a)*60,80+Math.sin(a)*60); ctx.stroke(); }
-    // clouds
     ctx.fillStyle="rgba(255,255,255,.9)";
     [[300,70],[620,100],[820,55]].forEach(([x,y],i)=>{
       const dx=Math.sin(t/4000+i)*10;
       ctx.beginPath(); ctx.arc(x+dx,y,26,0,7); ctx.arc(x+dx+30,y-8,20,0,7);
       ctx.arc(x+dx+56,y+2,22,0,7); ctx.fill();
     });
-    // flowers
     deco.forEach((d,i)=>{ if(d.y>GRASS_TOP+30){
       ctx.fillStyle=["#FF5D73","#FFD644","#FF9CC0"][i%3];
       for(let p2=0;p2<5;p2++){ const a=p2/5*6.28;
@@ -747,6 +924,10 @@ function drawWalls(){
   const theme=LEVELS[levelIdx].bg;
   const [fill,edge,dot] = theme==="night"  ? ["#4B3B7A","#332757","#8C79C9"]
                         : theme==="forest" ? ["#7A4E2A","#5A3517","#9C6B3C"]
+                        : theme==="berry"  ? ["#7A3FC4","#5A2A9A","#C9A0FF"]
+                        : theme==="beach"  ? ["#E8C26A","#C9A04A","#FFF0C2"]
+                        : theme==="autumn" ? ["#B86B2A","#8A4518","#E09A4A"]
+                        : theme==="candy"  ? ["#FF8FB8","#E05A8A","#FFE0EE"]
                         :                    ["#3E9B3E","#2C7A2C","#63C063"];
   ctx.save();
   ctx.fillStyle=fill; ctx.strokeStyle=edge; ctx.lineWidth=3;
@@ -756,7 +937,6 @@ function drawWalls(){
     else ctx.rect(w.x-4,w.y-4,w.w+8,w.h+8);
     ctx.fill(); ctx.stroke();
   });
-  // leafy / knotty texture bumps (deterministic per wall)
   ctx.fillStyle=dot;
   walls.forEach((w,i)=>{
     const along = Math.max(w.w,w.h), n = Math.floor(along/46);

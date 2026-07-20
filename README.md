@@ -58,11 +58,16 @@ The site includes Person / VideoGame structured data, meta tags, and a sitemap t
 
 ## How to play
 
-- **Move Mo** with arrow keys / WASD, or tap — Mo pathfinds through the maze.
+- **Move Mo** with arrow keys / WASD, on-screen arrows (phones), or tap — Mo pathfinds through the maze.
 - **Munch** every snack to finish the level.
 - **Guards** nap by some snacks; when awake they chase for 5 seconds.
 - **3 lives**; hidden hearts add extras.
 
+### Levels (7)
+
+1. Garden Maze · 2. Woodsy Maze · 3. Berry Patch · 4. Sunny Beach · 5. Autumn Orchard · 6. Starry Maze (cheeky crow) · 7. Candy Carnival
+
 ## Tech
 
 Plain HTML, CSS, and Canvas JS. No framework. Sound via Web Audio API.
+Mobile-friendly: compact HUD, safe-area padding, and an on-screen D-pad on touch devices.
