@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://renyshiny0715.github.io/Olivia-Food-Monster/sitemap.xml
+Sitemap: https://olivia-ren-mo-hungry-monster.vercel.app/sitemap.xml

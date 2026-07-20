@@ -2,6 +2,8 @@
 
 A friendly maze snack-hunt for young kids, created by **Olivia Ren**. Help Mo the hungry monster find snacks in hedge mazes while sneaking past grumpy guard monsters.
 
+**Live:** [olivia-ren-mo-hungry-monster.vercel.app](https://olivia-ren-mo-hungry-monster.vercel.app)
+
 **Play:** open the homepage, then tap **Play Mo the Hungry Monster**.
 
 ## Site structure
@@ -44,16 +46,11 @@ vercel --prod
 3. Framework preset: **Other**. Build command: leave empty. Output: leave empty (serves the root).
 4. Deploy.
 
-### After you get a Vercel URL
+### SEO / Search Console
 
-Update these files so SEO points at production (replace the GitHub Pages URLs):
+Canonical URLs already point at `https://olivia-ren-mo-hungry-monster.vercel.app`.
 
-- `index.html` — `canonical`, Open Graph, JSON-LD
-- `game.html` — `canonical`, Open Graph
-- `robots.txt` — Sitemap line
-- `sitemap.xml` — all `<loc>` entries
-
-Then submit the sitemap in [Google Search Console](https://search.google.com/search-console).
+Submit `https://olivia-ren-mo-hungry-monster.vercel.app/sitemap.xml` in [Google Search Console](https://search.google.com/search-console).
 
 ## SEO notes (Olivia Ren)
 
