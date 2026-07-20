@@ -1,6 +1,16 @@
 {
   "cleanUrls": false,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/sitemap.xml/googleef5007c311e43a12.html",
+      "destination": "/googleef5007c311e43a12.html"
+    },
+    {
+      "source": "/sitemap.xml/googleef5007c311e43a12",
+      "destination": "/googleef5007c311e43a12.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -18,8 +28,9 @@
     {
       "source": "/googleef5007c311e43a12.html",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
-        { "key": "Content-Type", "value": "text/html; charset=utf-8" }
+        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate" },
+        { "key": "Content-Type", "value": "text/html; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
       ]
     }
   ]
