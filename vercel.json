@@ -29,8 +29,7 @@
       "source": "/googleef5007c311e43a12.html",
       "headers": [
         { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate" },
-        { "key": "Content-Type", "value": "text/html; charset=utf-8" },
-        { "key": "X-Robots-Tag", "value": "noindex" }
+        { "key": "Content-Type", "value": "text/html; charset=utf-8" }
       ]
     }
   ]
